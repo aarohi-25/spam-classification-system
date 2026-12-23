@@ -1,19 +1,16 @@
-# Spam Classification System
+# SMS Spam Classification System
 
-A Machine Learning-based Spam Classification System that identifies whether an SMS message is Spam or Ham (Normal Message).
-
-The project uses TF-IDF for text feature extraction, a Machine Learning classifier for prediction, and FastAPI to expose predictions through REST API endpoints.
+A Machine Learning-based SMS Spam Detection System that classifies text messages as **Spam** or **Ham (Not Spam)** using Natural Language Processing and Machine Learning.
 
 ## Features
 
-- SMS Spam Detection
-- Text preprocessing and TF-IDF vectorization
-- Machine Learning model training
-- REST API using FastAPI
-- Spam probability prediction
-- Input validation
-- Automated testing using Pytest
-- Containerization using Podman
+- SMS spam detection using Machine Learning.
+- Text processing using TF-IDF Vectorization.
+- Classification using Scikit-learn.
+- REST API built with FastAPI.
+- Input validation using Pydantic.
+- Containerized application using Podman/Docker.
+- Health-check endpoint.
 
 ## Technologies Used
 
@@ -24,129 +21,112 @@ The project uses TF-IDF for text feature extraction, a Machine Learning classifi
 - TF-IDF
 - FastAPI
 - Uvicorn
+- Pydantic
 - Joblib
-- Pytest
-- HTTPX
-- Podman
+- Podman/Docker
 
 ## Model Performance
 
-- Dataset: SMS Spam Collection
-- Accuracy: 97.31%
+| Metric | Score |
+|---|---:|
+| Accuracy | 97.31% |
+| Spam Precision | 88% |
+| Spam Recall | 93% |
+| Spam F1-score | 90% |
+
+*Results are based on the current test dataset.*
 
 ## Project Structure
 
 ```text
 spam-classifier/
-│
 ├── app/
+│   ├── __init__.py
 │   ├── main.py
 │   └── schema.py
-│
 ├── data/
 │   └── spam.csv
-│
 ├── model/
 │   └── spam_model.joblib
-│
 ├── tests/
 │   └── test_api.py
-│
 ├── train.py
-├── requirements.txt
 ├── Dockerfile
+├── requirements.txt
 └── README.md
 ```
 
-## Installation
+## Installation and Setup
 
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd spam-classifier
+git clone https://github.com/aarohi-25/spam-classification-system.git
+cd spam-classification-system
 ```
 
-Create a virtual environment:
+### 2. Create a virtual environment
 
 ```bash
-python3 -m venv venv
+python -m venv venv
 source venv/bin/activate
 ```
 
-Install dependencies:
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
-pip install pytest httpx
 ```
 
-## Train the Model
-
-```bash
-python train.py
-```
-
-## Run the API
+### 4. Run the application
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
+### 5. Access API documentation
+
+Open:
+
+http://127.0.0.1:8000/docs
+
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | / | Home endpoint |
-| GET | /health | Health check |
-| POST | /predict | Predict spam or ham |
+| GET | `/` | Home endpoint |
+| POST | `/predict` | Predict spam or ham |
+| GET | `/health` | Health check |
 
-Interactive API documentation:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
-## Example Prediction
-
-Request:
+## Example API Request
 
 ```json
 {
-  "text": "Congratulations! You have won a free prize. Claim now!"
+  "text": "Congratulations! You have won a free prize."
 }
 ```
 
-Response:
+## Example Response
 
 ```json
 {
-  "message": "Congratulations! You have won a free prize. Claim now!",
+  "message": "Congratulations! You have won a free prize.",
   "prediction": "spam",
-  "spam_probability": 0.9811
+  "spam_probability": 0.98
 }
 ```
 
-## Run Automated Tests
+*The probability above is illustrative.*
 
-```bash
-python -m pytest -v
-```
+## Future Improvements
 
-## Containerization
-
-Build the container image:
-
-```bash
-podman build -t spam-classifier .
-```
-
-Run the container:
-
-```bash
-podman run -d -p 8000:8000 --name spam-api spam-classifier
-```
+- Add a web-based user interface.
+- Deploy the API to a cloud platform.
+- Improve model performance.
+- Add more comprehensive automated tests.
 
 ## Author
 
-Developed as a Machine Learning and API development project.
+**Aarohi Sharma**
+
+B.Tech – Artificial Intelligence and Data Science
